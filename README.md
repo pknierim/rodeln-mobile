@@ -1,5 +1,7 @@
 # Rodeln – mobile companion for winterrodeln.org
 
+**Live: https://www.pascalknierim.de/rodeln-mobile/**
+
 A map-first PWA for finding sledding tracks (Rodelbahnen) nearby, checking current conditions and opening track details.
 Read-only; all content comes from [winterrodeln.org](https://www.winterrodeln.org) (GNU FDL) and links back to each source page.
 
@@ -45,7 +47,9 @@ Sources: MediaWiki API (`<Track>/Rodelbahn.json`, `<Track>/Landkarte.json`, regi
 - on push to `main` and nightly at 02:17 UTC: full data build;
 - every 30 minutes, 05:00–21:30 UTC, November–April: conditions only (reuses the last full build from the Actions cache).
 
-Enable Pages with "GitHub Actions" as the source, and optionally add the `MAPTILER_KEY` secret. The app uses relative paths and hash routes (`#/bahn/<slug>`), so it works under any sub-path.
+Pages is set to "GitHub Actions" as the source; optionally add the `MAPTILER_KEY` repository secret. The app uses relative paths and hash routes (`#/bahn/<slug>`), so it works under any sub-path.
+
+Note: GitHub pauses scheduled workflows in public repositories after 60 days without repository activity. Push a commit or re-enable the workflow under Actions before each season starts.
 
 ## PWA and offline
 
