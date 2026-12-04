@@ -61,8 +61,9 @@ export interface ImageInfo {
 }
 
 export interface Hut {
-  title: string;
+  title: string; // wiki page title, '' if the hut has no page of its own
   name: string;
+  note: string | null; // e.g. "an der Bergstation"
   elevation: number | null;
   lat: number | null;
   lon: number | null;

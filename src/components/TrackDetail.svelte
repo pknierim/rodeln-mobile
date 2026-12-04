@@ -1,7 +1,7 @@
 <script lang="ts">
   import Icon from './Icon.svelte';
   import { COND, longDay, relDay, RIDEABLE_DAYS } from '../lib/conditions';
-  import { directionsUrl, distance, duration, haversineKm, length, metres, wikiUrl } from '../lib/format';
+  import { directionsUrl, distance, duration, length, metres, wikiUrl } from '../lib/format';
   import { app, closeTrack, loadDetail } from '../lib/state.svelte';
   import type { IconName } from '../lib/icons';
   import type { Report, TrackDetail, TrackIndex } from '../lib/types';
@@ -49,16 +49,13 @@
 
   const target = $derived(detail?.parking[0] ?? detail?.finish ?? { lat: track.lat, lon: track.lon });
 
-  /** Length of the separate uphill path(s) drawn on the map, in metres (0 = none). */
-  const walkPathM = $derived.by(() => {
-    let m = 0;
-    for (const f of detail?.map?.features ?? []) {
-      if (f.geometry.type !== 'LineString' || (f.properties as { type?: string })?.type !== 'gehweg') continue;
-      const c = f.geometry.coordinates;
-      for (let i = 1; i < c.length; i++) m += haversineKm({ lat: c[i - 1][1], lon: c[i - 1][0] }, { lat: c[i][1], lon: c[i][0] }) * 1000;
-    }
-    return Math.round(m);
-  });
+  /**
+   * Whether the map shows a separate uphill path. Its drawn length is deliberately not shown: the line often
+   * covers only the separate sections, while shared sections run on the sled run itself.
+   */
+  const hasWalkPath = $derived(
+    (detail?.map?.features ?? []).some((f) => f.geometry.type === 'LineString' && (f.properties as { type?: string })?.type === 'gehweg'),
+  );
   const hasLift = $derived(track.lift.length > 0);
 
   interface Amenity {
@@ -82,9 +79,9 @@
       { label: 'Lawinengefahr', value: t.aval ? t.aval[0].toUpperCase() + t.aval.slice(1) : 'Unbekannt', icon: 'warning', on: !!t.aval },
       {
         label: 'Eigener Gehweg',
-        value: detail ? `${detail.walkSeparate ?? (walkPathM ? 'Ja' : 'Unbekannt')}${walkPathM ? ` · ${length(walkPathM)}` : ''}` : '…',
+        value: detail ? (detail.walkSeparate ?? 'Unbekannt') : '…',
         icon: 'walk',
-        on: detail?.walkSeparate === 'Ja' || detail?.walkSeparate === 'Teilweise' || walkPathM > 0,
+        on: detail?.walkSeparate === 'Ja' || detail?.walkSeparate === 'Teilweise',
       },
     ];
   });
@@ -138,7 +135,7 @@
     </div>
   </div>
 
-  {#if walkPathM > 0}
+  {#if hasWalkPath}
     <!-- map legend: only tracks with a separate uphill path have a second line on the map -->
     <div class="cond-{s.c} mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] font-semibold text-ink-2" aria-label="Kartenlegende">
       <span class="flex items-center gap-1.5">
@@ -147,7 +144,7 @@
       </span>
       <span class="flex items-center gap-1.5">
         <svg width="26" height="8" viewBox="0 0 26 8" aria-hidden="true"><path d="M2 4h22" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="4 3" /></svg>
-        Aufstieg (Gehweg) · {length(walkPathM)}
+        Eigener Aufstiegsweg{detail?.walkSeparate === 'Teilweise' ? ' (teilweise auf der Rodelbahn)' : ''}
       </span>
     </div>
   {/if}
@@ -214,10 +211,10 @@
   {#if detail?.stops.length}
     <h2 class="mt-7 mb-3 text-[19px] font-extrabold tracking-[-0.02em]">Anreise mit Öffis</h2>
     <div class="flex flex-col gap-2.5 rounded-[20px] border border-hair bg-card p-4">
-      {#each detail.stops.slice(0, 2) as stop (stop.name)}
+      {#each detail.stops.slice(0, 2) as stop, i (i)}
         <div class="flex flex-col gap-1.5">
           <div class="flex flex-wrap items-center gap-1.5">
-            {#each stop.lines.slice(0, 4) as l (l)}
+            {#each stop.lines.slice(0, 4) as l, j (j)}
               <span class="rounded-lg bg-ink px-2 py-0.5 text-[13px] font-extrabold text-sheet">{l.replace(/^Bus /, '')}</span>
             {/each}
             <span class="text-[15px] font-bold">{stop.name}</span>
@@ -265,14 +262,14 @@
     Bericht eintragen <Icon name="external" size={15} stroke={2.3} />
   </a>
 
-  {#each detail?.huts ?? [] as hut (hut.title)}
+  {#each detail?.huts ?? [] as hut, i (i)}
     <h2 class="mt-7 mb-3 text-[19px] font-extrabold tracking-[-0.02em]">Hütte</h2>
     <div class="flex flex-col gap-3 rounded-[20px] border border-hair bg-card p-4">
       <div class="flex items-center gap-3">
         <span class="grid size-12 shrink-0 place-items-center rounded-[15px] bg-accent-soft text-accent"><Icon name="hut" size={24} stroke={2.1} /></span>
         <span class="flex min-w-0 flex-col gap-0.5">
           <span class="text-[17px] font-bold">{hut.name}</span>
-          <span class="text-[13px] font-medium text-ink-2">Gasthaus{hut.elevation ? ` · ${metres(hut.elevation)}` : ''}</span>
+          <span class="text-[13px] font-medium text-ink-2">{[hut.title ? 'Gasthaus' : 'Gastronomie', hut.elevation ? metres(hut.elevation) : null, hut.note].filter(Boolean).join(' · ')}</span>
         </span>
       </div>
       {#if hut.overnight || hut.rental || hut.smokefree}
@@ -322,7 +319,7 @@
   {#if detail?.webcams.length}
     <h2 class="mt-7 mb-3 text-[19px] font-extrabold tracking-[-0.02em]">Webcams</h2>
     <div class="flex flex-col gap-2">
-      {#each detail.webcams.slice(0, 3) as w (w)}
+      {#each detail.webcams.slice(0, 3) as w, i (i)}
         <a href={w} target="_blank" rel="noopener" class="press flex h-12 items-center gap-2.5 rounded-[15px] bg-chip px-4 text-[15px] font-semibold text-ink no-underline">
           <Icon name="camera" size={18} stroke={2.1} /><span class="truncate">{new URL(w).hostname.replace(/^www\./, '')}</span>
         </a>

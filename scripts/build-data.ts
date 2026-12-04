@@ -161,6 +161,12 @@ function parsePos(s: string | undefined): { lat: number; lon: number } | null {
   return m ? { lat: Number(m[1]), lon: Number(m[2]) } : null;
 }
 
+/** A gastronomy entry names its hut via a wiki page, a plain name, or only a web link with the name as link text. */
+function gastroName(g: any): string | null {
+  const t: string | undefined = g?.wr_page?.title;
+  return (t ? t.replace(/\s*\(Gasthaus\)$/, '') : null) ?? g?.name ?? g?.weblink?.text ?? null;
+}
+
 const yesNo = (v: string | undefined) => (v ? /^ja/i.test(v) ? true : /^nein/i.test(v) ? false : null : null);
 
 async function images(files: string[]): Promise<Map<string, ImageInfo>> {
@@ -265,8 +271,7 @@ async function buildAll() {
     const lift = [...new Set<string>((rb.walkup_supports ?? []).map((s: any) => s.type).filter(Boolean))];
     const diff = rb.difficulty ?? null;
     const aval = rb.avalanches ?? null;
-    const hutTitle = rb.gastronomy?.find((g: any) => g.wr_page?.title)?.wr_page.title ?? null;
-    const hutName = hutTitle ? hutTitle.replace(/\s*\(Gasthaus\)$/, '') : rb.gastronomy?.[0]?.name ?? null;
+    const hutName = (rb.gastronomy ?? []).map(gastroName).find(Boolean) ?? null;
     const entry: TrackIndex = {
       id: m.pageid, slug, name: rb.name ?? m.title, title: m.title,
       lat: r5(rb.position.latitude), lon: r5(rb.position.longitude),
@@ -293,15 +298,16 @@ async function buildAll() {
       const title: string | undefined = g.wr_page?.title;
       const b = title ? hutBoxes.get(title) ?? {} : {};
       const pos = parsePos(b.Position);
+      const web = [b.Homepage, g.weblink?.url, g.url].find((u) => typeof u === 'string' && /^https?:/.test(u)) ?? null;
       return {
-        title: title ?? g.name ?? '', name: title ? title.replace(/\s*\(Gasthaus\)$/, '') : g.name ?? '',
+        title: title ?? '', name: gastroName(g) ?? '', note: g.note ?? null,
         elevation: b['Höhe'] ? Number(b['Höhe']) || null : null, lat: pos?.lat ?? null, lon: pos?.lon ?? null,
         overnight: b['Übernachtung'] && !/^nein/i.test(b['Übernachtung']) ? b['Übernachtung'] : null,
         smokefree: yesNo(b.Rauchfrei), rental: yesNo(b.Rodelverleih),
-        phone: (b.Telefon ?? '').split(/;\s*/).filter(Boolean), homepage: /^https?:/.test(b.Homepage ?? '') ? b.Homepage : null,
+        phone: (b.Telefon ?? '').split(/;\s*/).filter(Boolean), homepage: web,
         image: img(b.Bild),
       };
-    });
+    }).filter((h: Hut) => h.name);
     const detail: TrackDetail = {
       id: m.pageid, title: m.title, description: wikiText(rb.description), image: img(rb.image),
       operator: rb.operator ?? null, phone: (rb.info_phone ?? []).map((p: any) => ({ phone: p.phone, name: p.name ?? null })),
