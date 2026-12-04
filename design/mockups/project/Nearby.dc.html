@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>In der Nähe · Suche und Filter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; font-family: Inter, -apple-system, system-ui, sans-serif; color: {{t.ink}}; background: {{t.bg}}; -webkit-font-smoothing: antialiased">
+
+<img src="{{mapSrc}}" alt="" style="position: absolute; left: 0; top: 0; width: 390px; height: 160px; object-fit: cover; object-position: 50% 32%">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 160px; background: {{t.dim}}"></div>
+
+<section aria-label="Rodelbahnen in deiner Nähe" style="position: absolute; left: 0; right: 0; top: 52px; bottom: 0; display: flex; flex-direction: column; background: {{t.sheet}}; border-radius: 28px 28px 0 0; box-shadow: 0 -8px 30px rgba(11,22,40,0.18)">
+<div aria-hidden="true" style="width: 38px; height: 5px; border-radius: 3px; background: {{t.grab}}; margin: 8px auto 0; flex: none"></div>
+
+<div style="flex: none; padding: 12px 20px 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div>
+<h1 style="margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15">In deiner Nähe</h1>
+<p style="margin: 4px 0 0; display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 500; color: {{t.ink2}}">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="{{t.accent}}" aria-hidden="true"><path d="M3.5 11.2L20 4l-7.2 16.5-2-7.3z"></path></svg>
+Innsbruck · aktueller Standort</p>
+</div>
+<a href="{{mainHref}}" style="flex: none; height: 40px; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-radius: 20px; background: {{t.chip}}; color: {{t.ink}}; text-decoration: none; font-size: 14px; font-weight: 600">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{t.ink}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"></path><path d="M9 4v13.5 M15 6.5V20"></path></svg>
+Karte</a>
+</div>
+
+<label style="flex: none; margin: 14px 20px 0; height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-radius: 15px; background: {{t.chip}}; position: relative">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{t.ink2}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Rodelbahn suchen</span>
+<input type="search" value="{{q}}" onChange="{{onQuery}}" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 500 16px Inter, system-ui, sans-serif; color: {{t.ink}}; position: relative; z-index: 1">
+<sc-if value="{{qEmpty}}" hint-placeholder-val="{{ true }}">
+<span aria-hidden="true" style="position: absolute; left: 43px; font-size: 16px; font-weight: 500; color: {{t.ink3}}; pointer-events: none">Bahn, Ort oder Hütte suchen</span>
+</sc-if>
+</label>
+
+<div style="flex: none; display: flex; gap: 8px; overflow-x: auto; padding: 12px 20px 2px; scrollbar-width: none">
+<button style="flex: none; height: 38px; display: flex; align-items: center; gap: 6px; padding: 0 12px 0 14px; border-radius: 19px; border: 1px solid {{t.hair2}}; background: {{t.card}}; color: {{t.ink}}; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">Nordtirol
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{t.ink}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+<button aria-pressed="{{c.on}}" onClick="{{c.toggle}}" style="flex: none; height: 38px; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-radius: 19px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font: 600 14px Inter, system-ui, sans-serif; cursor: pointer">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{c.ink}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>
+{{c.label}}</button>
+</sc-for>
+</div>
+
+<div style="flex: none; display: flex; align-items: center; justify-content: space-between; padding: 12px 20px 8px">
+<span style="font-size: 13px; font-weight: 600; color: {{t.ink2}}">{{summary}}</span>
+<button style="display: flex; align-items: center; gap: 4px; height: 32px; padding: 0 0 0 10px; border: 0; background: transparent; color: {{t.accent}}; font: 600 13px Inter, system-ui, sans-serif; cursor: pointer">Entfernung
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{t.accent}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16 M3.5 16.5L7 20l3.5-3.5 M17 20V4 M13.5 7.5L17 4l3.5 3.5"></path></svg>
+</button>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 16px 34px; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<a href="{{r.href}}" aria-label="{{r.aria}}" style="flex: none; display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 20px; background: {{t.card}}; border: 1px solid {{t.hair}}; box-shadow: {{t.cardShadow}}; text-decoration: none; color: {{t.ink}}">
+<span style="flex: none; width: 52px; height: 52px; border-radius: 16px; background: {{r.soft}}; display: flex; align-items: center; justify-content: center; opacity: {{r.op}}">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{r.text}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg>
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="display: flex; align-items: baseline; gap: 8px">
+<span style="flex: 1; min-width: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span>
+<span style="flex: none; font-size: 13px; font-weight: 600; color: {{t.ink2}}">{{r.km}} km</span>
+</span>
+<span style="display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; color: {{r.text}}; opacity: {{r.op}}">{{r.cond}}
+<span style="font-weight: 500; color: {{t.ink2}}">{{r.when}}</span>
+</span>
+<span style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; color: {{t.ink2}}">
+<span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.meta}}</span>
+<sc-if value="{{r.light}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.ink3}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Beleuchtet"><path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z"></path></svg></sc-if>
+<sc-if value="{{r.lift}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.ink3}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Mit Lift"><path d="M3 5.5l18-2.5 M12 4.3V8 M7 8h10v8.5a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 7 16.5z M7 12.5h10"></path></svg></sc-if>
+<sc-if value="{{r.pt}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.ink3}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Mit Öffis erreichbar"><path d="M6.5 4h11A2.5 2.5 0 0 1 20 6.5V17H4V6.5A2.5 2.5 0 0 1 6.5 4z M4 11.5h16 M7.5 20v-3 M16.5 20v-3"></path></svg></sc-if>
+</span>
+</span>
+</a>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 40px 24px; text-align: center; color: {{t.ink2}}; font-size: 15px; font-weight: 500">Keine Bahn passt zu Suche und Filtern.
+<button onClick="{{reset}}" style="display: block; margin: 14px auto 0; height: 44px; padding: 0 20px; border-radius: 22px; border: 0; background: {{t.chip}}; color: {{t.ink}}; font: 600 15px Inter, system-ui, sans-serif; cursor: pointer">Filter zurücksetzen</button>
+</div>
+</sc-if>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { q: '', on: { good: true, light: false, lift: false, pt: false, family: false } };
+  }
+  cond(c, dark) {
+    const P = {
+      1: ['Sehr gut', '#DCF4E9', '#05603E', '#57DCA8', 'M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z'],
+      2: ['Gut', '#E4F4DA', '#2C6410', '#A2E07F', 'M5 12.5l4.2 4.2L19 7'],
+      3: ['Mittel', '#FFF1C6', '#6E4F00', '#FFD55E', 'M4 13c2.2-3 4.3-3 6.3 0s4.2 3 6.4 0c1-1.4 2-2 3.3-1.6'],
+      4: ['Schlecht', '#FFE4CF', '#873700', '#FFA764', 'M12 4.5l8.5 15h-17z M12 10.5v3.5 M12 17h.01'],
+      5: ['Geht nicht', '#FCE0E3', '#9B1528', '#FF8D9A', 'M6.5 6.5l11 11 M17.5 6.5l-11 11'],
+      0: ['Kein Bericht', '#EDF1F5', '#46586E', '#A9B8CB', 'M8 12h8']
+    }[c];
+    const ds = { 1: 'rgba(14,159,110,0.2)', 2: 'rgba(93,179,59,0.2)', 3: 'rgba(242,183,5,0.18)', 4: 'rgba(240,122,26,0.2)', 5: 'rgba(217,52,72,0.22)', 0: 'rgba(255,255,255,0.07)' }[c];
+    return { label: P[0], soft: dark ? ds : P[1], text: dark ? P[3] : P[2], icon: P[4] };
+  }
+  renderVals() {
+    const dark = !!this.props.dark;
+    const t = dark ? {
+      bg: '#0B1628', ink: '#EAF1FA', ink2: '#B3C2D4', ink3: '#8FA1B7', sheet: '#0D192C', card: '#14223A', chip: 'rgba(255,255,255,0.08)', hair: 'rgba(255,255,255,0.06)',
+      hair2: 'rgba(255,255,255,0.14)', grab: 'rgba(255,255,255,0.22)', accent: '#7CC4F5', dim: 'rgba(4,9,18,0.45)', cardShadow: 'none', chipOn: '#EAF1FA', chipOnInk: '#0B1628'
+    } : {
+      bg: '#EEF3F8', ink: '#0B1628', ink2: '#46586E', ink3: '#5F7086', sheet: '#F4F7FB', card: '#FFFFFF', chip: '#E7EDF4', hair: 'rgba(11,22,40,0.06)',
+      hair2: 'rgba(11,22,40,0.14)', grab: 'rgba(11,22,40,0.18)', accent: '#1668B0', dim: 'rgba(11,22,40,0.28)', cardShadow: '0 1px 3px rgba(11,22,40,0.05)', chipOn: '#0B1628', chipOnInk: '#FFFFFF'
+    };
+    const on = this.state.on; const q = this.state.q.trim().toLowerCase();
+    const sfx = dark ? 'Night' : '';
+    // name, km, condition, when, stale, length, walk, light, lift, öffis, family
+    const D = [
+      ['Rumer Alm', '4,1', 4, 'vor 6 Tagen', 1, '3,9', '1:30', 0, 0, 1, 0], ['Völs – Burgruine Vellenberg', '5,7', 0, '', 0, '1,4', '0:35', 0, 0, 1, 1],
+      ['Mutterer Alm – Sportrodelbahn', '6,2', 0, '', 0, '4,4', '2:00', 0, 1, 1, 0], ['Scheipenhof', '6,6', 0, '', 0, '1,5', '0:30', 0, 0, 1, 1],
+      ['Patscher Alm', '7,3', 0, '', 0, '4,9', '2:00', 0, 0, 1, 0], ['Mutterer Alm – Familienrodelbahn', '7,4', 0, '', 0, '2,7', '1:00', 0, 1, 1, 0],
+      ['Sistranser Alm', '7,4', 0, '', 0, '4,5', '1:45', 0, 0, 1, 0], ['Götzner Alm', '8,0', 0, '', 0, '3,0', '1:30', 0, 0, 1, 0],
+      ['Rinner Alm', '8,6', 5, 'vor 4 Tagen', 1, '3,7', '1:10', 1, 0, 1, 0], ['Brunntal', '9,3', 0, '', 0, '4,3', '1:30', 0, 0, 1, 0],
+      ['Birgitzer Alm (vom Adelshof)', '9,4', 2, 'gestern', 0, '3,2', '1:30', 0, 0, 0, 0], ['Meißner Haus', '9,6', 0, '', 0, '5,0', '1:45', 0, 0, 1, 0],
+      ['Axamer Lizum', '10,1', 1, 'gestern', 0, '3,9', '1:30', 0, 1, 1, 0], ['Runstboden', '10,4', 3, 'vor 5 Tagen', 1, '1,3', '0:30', 0, 0, 1, 0],
+      ['Gleinserhöfe', '10,5', 2, 'vor 6 Tagen', 1, '2,6', '1:05', 1, 0, 1, 1], ['Halltal', '10,5', 3, 'gestern', 0, '4,5', '1:25', 0, 0, 1, 0],
+      ['Pleisenhütte Axamer Lizum', '10,9', 2, 'vor 7 Tagen', 1, '2,0', '0:50', 0, 0, 1, 1], ['Kemater Alm', '12,5', 1, 'gestern', 0, '5,7', '2:00', 0, 0, 1, 0],
+      ['Hinterhorn Alm', '13,6', 2, 'vor 5 Tagen', 1, '2,0', '0:45', 0, 0, 0, 0], ['Volderberg Krepperhütte', '14,1', 1, 'gestern', 0, '2,2', '1:00', 0, 0, 0, 0]
+    ];
+    const rows = D.filter(r => (!on.good || (r[2] >= 1 && r[2] <= 3)) && (!on.light || r[7]) && (!on.lift || r[8]) && (!on.pt || r[9]) && (!on.family || r[10]) && (!q || r[0].toLowerCase().includes(q)))
+      .map(r => {
+        const k = this.cond(r[2], dark);
+        return {
+          light: !!r[7], lift: !!r[8], pt: !!r[9],
+          name: r[0], km: r[1], cond: k.label, when: r[3] ? '· ' + r[3] : '', op: r[4] ? 0.6 : 1, soft: k.soft, text: k.text, icon: k.icon,
+          meta: r[5] + ' km lang · ' + r[6] + ' h Aufstieg',
+          href: r[0] === 'Kemater Alm' ? 'Detail' + sfx + '.dc.html' : '#', aria: r[0] + ', ' + r[1] + ' km entfernt, ' + k.label + (r[3] ? ', ' + r[3] : '')
+        };
+      });
+    const mk = (key, label, icon) => ({
+      label, icon, on: !!on[key], bg: on[key] ? t.chipOn : t.card, ink: on[key] ? t.chipOnInk : t.ink, border: on[key] ? t.chipOn : t.hair2,
+      toggle: () => this.setState({ on: Object.assign({}, on, { [key]: !on[key] }) })
+    });
+    const chips = [
+      mk('good', 'Befahrbar', 'M5 12.5l4.2 4.2L19 7'),
+      mk('light', 'Beleuchtet', 'M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z'),
+      mk('lift', 'Mit Lift', 'M3 5.5l18-2.5 M12 4.3V8 M7 8h10v8.5a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 7 16.5z M7 12.5h10'),
+      mk('pt', 'Öffis', 'M6.5 4h11A2.5 2.5 0 0 1 20 6.5V17H4V6.5A2.5 2.5 0 0 1 6.5 4z M4 11.5h16 M7.5 20v-3 M16.5 20v-3'),
+      mk('family', 'Familie', 'M8 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z M16.5 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M3.5 20v-4.5a4.5 4.5 0 0 1 9 0V20 M13.5 20v-3.5a3 3 0 0 1 6 0V20')
+    ];
+    return {
+      t, rows, chips, q: this.state.q, qEmpty: !this.state.q, empty: rows.length === 0,
+      summary: rows.length + (rows.length === 1 ? ' Bahn' : ' Bahnen') + ' · bis 15 km',
+      onQuery: (e) => this.setState({ q: e.target.value }),
+      reset: () => this.setState({ q: '', on: { good: false, light: false, lift: false, pt: false, family: false } }),
+      mapSrc: dark ? '/_blob/3ab6951027e750e5ca2d26d50bb6296b' : '/_blob/cf0d7f3b8bd4cfb3ad29a64f7e4f8352', mainHref: 'Main' + sfx + '.dc.html'
+    };
+  }
+}
+</script>
+</body>
+</html>

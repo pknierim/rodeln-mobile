@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Karte · Start</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; font-family: Inter, -apple-system, system-ui, sans-serif; color: {{t.ink}}; background: {{t.bg}}; -webkit-font-smoothing: antialiased">
+
+<img src="{{mapSrc}}" alt="Winterkarte rund um Innsbruck mit Rodelbahnen" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px; object-fit: cover">
+
+<svg width="390" height="844" viewBox="0 0 390 844" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+<path d="{{ln.all}}" fill="none" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="{{ln.c0}}" fill="none" stroke="#8C9BB0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="{{ln.c5}}" fill="none" stroke="#D93448" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="{{ln.c4}}" fill="none" stroke="#F07A1A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="{{ln.c3}}" fill="none" stroke="#F2B705" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="{{ln.c2}}" fill="none" stroke="#5DB33B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="{{ln.c1}}" fill="none" stroke="#0E9F6E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+
+<svg role="img" aria-label="Dein Standort" width="48" height="48" viewBox="0 0 48 48" style="position: absolute; left: 190px; top: 296px">
+<circle cx="24" cy="24" r="22" fill="#1E7FE0" fill-opacity="0.16" stroke="#1E7FE0" stroke-opacity="0.3"></circle>
+<circle cx="24" cy="24" r="9" fill="#1E7FE0" stroke="#FFFFFF" stroke-width="3.5"></circle>
+</svg>
+
+<sc-for list="{{pins}}" as="p" hint-placeholder-count="12">
+<button aria-label="{{p.aria}}" style="position: absolute; left: {{p.l}}px; top: {{p.tp}}px; width: {{p.s}}px; height: {{p.s}}px; padding: 0; border-radius: 50%; border: {{p.bw}}px solid #FFFFFF; background: {{p.solid}}; box-shadow: 0 3px 10px rgba(11,22,40,0.28); display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="{{p.is}}" height="{{p.is}}" viewBox="0 0 24 24" fill="none" stroke="{{p.fg}}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.icon}}"></path></svg>
+</button>
+<sc-if value="{{p.label}}" hint-placeholder-val="{{ false }}">
+<span style="position: absolute; left: {{p.lx}}px; top: {{p.ly}}px; font-size: 12px; font-weight: 700; letter-spacing: -0.01em; color: {{t.ink}}; background: {{t.glass}}; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 3px 8px; border-radius: 8px; box-shadow: 0 2px 8px rgba(11,22,40,0.14); white-space: nowrap">{{p.name}}</span>
+</sc-if>
+</sc-for>
+
+<sc-for list="{{clusters}}" as="k" hint-placeholder-count="4">
+<button aria-label="{{k.aria}}" style="position: absolute; left: {{k.l}}px; top: {{k.tp}}px; width: {{k.s}}px; height: {{k.s}}px; padding: 0; border-radius: 50%; border: 3px solid {{k.ring}}; background: {{t.clusterBg}}; color: {{t.clusterInk}}; font: 800 14px Inter, system-ui, sans-serif; box-shadow: 0 4px 12px rgba(11,22,40,0.3); cursor: pointer">{{k.n}}</button>
+</sc-for>
+
+<div style="position: absolute; left: 16px; right: 16px; top: 58px; display: flex; gap: 10px">
+<a href="{{nearbyHref}}" style="flex: 1; height: 52px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-radius: 18px; background: {{t.glass}}; backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6); border: 1px solid {{t.glassBorder}}; box-shadow: {{t.shadow}}; text-decoration: none; color: {{t.ink2}}; font-size: 16px; font-weight: 500">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.ink}}" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+Rodelbahn, Ort oder Hütte</a>
+<a href="#" aria-label="Favoriten" style="width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 18px; background: {{t.glass}}; backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6); border: 1px solid {{t.glassBorder}}; box-shadow: {{t.shadow}}">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.ink}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"></path></svg>
+</a>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; top: 120px; display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 8px; scrollbar-width: none">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+<button aria-pressed="{{c.on}}" onClick="{{c.toggle}}" style="flex: none; height: 38px; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-radius: 19px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font: 600 14px Inter, system-ui, sans-serif; backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); box-shadow: 0 2px 10px rgba(11,22,40,0.1); cursor: pointer">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{c.ink}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>
+{{c.label}}</button>
+</sc-for>
+</div>
+
+<div style="position: absolute; right: 16px; top: 182px; display: flex; flex-direction: column; border-radius: 16px; background: {{t.glass}}; backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6); border: 1px solid {{t.glassBorder}}; box-shadow: {{t.shadow}}; overflow: hidden">
+<button aria-label="Kartenstil wählen" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}" style="width: 48px; height: 48px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{t.ink}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg>
+</button>
+<div style="height: 1px; background: {{t.hair}}; margin: 0 10px"></div>
+<button aria-label="3D-Ansicht" style="width: 48px; height: 48px; border: 0; background: transparent; color: {{t.ink}}; font: 800 14px Inter, system-ui, sans-serif; cursor: pointer">3D</button>
+</div>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Kartenstil" style="position: absolute; right: 74px; top: 182px; width: 236px; padding: 12px; border-radius: 20px; background: {{t.glassStrong}}; backdrop-filter: blur(30px) saturate(1.6); -webkit-backdrop-filter: blur(30px) saturate(1.6); border: 1px solid {{t.glassBorder}}; box-shadow: {{t.shadow}}">
+<div style="font-size: 13px; font-weight: 700; color: {{t.ink2}}; padding: 0 2px 10px">Kartenstil</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{styles}}" as="s" hint-placeholder-count="3">
+<button aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="padding: 0; border: 0; background: transparent; color: {{t.ink}}; font: 600 12px Inter, system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer">
+<img src="{{s.src}}" alt="" style="width: 64px; height: 64px; object-fit: cover; object-position: 30% 38%; border-radius: 14px; border: 2.5px solid {{s.ring}}; box-sizing: border-box">
+{{s.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<button aria-label="Auf meinen Standort zentrieren" style="position: absolute; right: 16px; top: 516px; width: 48px; height: 48px; border-radius: 16px; border: 1px solid {{t.glassBorder}}; background: {{t.glass}}; backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6); box-shadow: {{t.shadow}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="{{t.accent}}" aria-hidden="true"><path d="M3.5 11.2L20 4l-7.2 16.5-2-7.3z"></path></svg>
+</button>
+
+<div style="position: absolute; left: 12px; top: 552px; padding: 4px 9px; border-radius: 9px; background: {{t.glass}}; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: 10.5px; font-weight: 500; color: {{t.ink2}}">© MapTiler © OpenStreetMap</div>
+
+<section aria-label="In deiner Nähe" style="position: absolute; left: 0; right: 0; top: 586px; bottom: 0; background: {{t.sheet}}; backdrop-filter: blur(30px) saturate(1.5); -webkit-backdrop-filter: blur(30px) saturate(1.5); border-radius: 28px 28px 0 0; box-shadow: 0 -8px 30px rgba(11,22,40,0.16); padding-top: 8px">
+<div aria-hidden="true" style="width: 38px; height: 5px; border-radius: 3px; background: {{t.grab}}; margin: 0 auto"></div>
+<div style="display: flex; align-items: flex-end; justify-content: space-between; padding: 12px 20px 0">
+<div>
+<h1 style="margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em">In deiner Nähe</h1>
+<p style="margin: 3px 0 0; font-size: 13px; font-weight: 500; color: {{t.ink2}}">Innsbruck · 18 aktuelle Berichte · 51 Bahnen</p>
+</div>
+<a href="{{nearbyHref}}" style="font-size: 15px; font-weight: 600; color: {{t.accent}}; text-decoration: none; padding: 10px 0 4px 16px">Alle</a>
+</div>
+<div style="display: flex; gap: 12px; overflow-x: auto; padding: 14px 20px 40px; scrollbar-width: none">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="3">
+<a href="{{c.href}}" aria-label="{{c.aria}}" style="flex: 0 0 236px; box-sizing: border-box; padding: 14px; border-radius: 20px; background: {{t.card}}; border: 1px solid {{t.hair}}; box-shadow: 0 2px 10px rgba(11,22,40,0.06); text-decoration: none; color: {{t.ink}}; display: flex; flex-direction: column; gap: 8px">
+<span style="align-self: flex-start; display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px 0 7px; border-radius: 13px; background: {{c.soft}}; color: {{c.text}}; font-size: 13px; font-weight: 700">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{c.text}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>
+{{c.cond}} <span style="font-weight: 500; opacity: 0.85">· {{c.when}}</span></span>
+<span style="font-size: 17px; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.name}}</span>
+<span style="font-size: 13px; font-weight: 500; color: {{t.ink2}}">{{c.meta}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { style: null, menu: false, on: { good: false, light: false, lift: false, pt: false, family: false } };
+  }
+  cond(c, dark) {
+    const P = {
+      1: ['Sehr gut', '#0E9F6E', '#DCF4E9', '#05603E', '#57DCA8', '#FFFFFF', 'M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z'],
+      2: ['Gut', '#5DB33B', '#E4F4DA', '#2C6410', '#A2E07F', '#123604', 'M5 12.5l4.2 4.2L19 7'],
+      3: ['Mittel', '#F2B705', '#FFF1C6', '#6E4F00', '#FFD55E', '#3A2A00', 'M4 13c2.2-3 4.3-3 6.3 0s4.2 3 6.4 0c1-1.4 2-2 3.3-1.6'],
+      4: ['Schlecht', '#F07A1A', '#FFE4CF', '#873700', '#FFA764', '#3D1A00', 'M12 4.5l8.5 15h-17z M12 10.5v3.5 M12 17h.01'],
+      5: ['Geht nicht', '#D93448', '#FCE0E3', '#9B1528', '#FF8D9A', '#FFFFFF', 'M6.5 6.5l11 11 M17.5 6.5l-11 11'],
+      0: ['Kein Bericht', '#8C9BB0', '#EDF1F5', '#46586E', '#A9B8CB', '#FFFFFF', 'M8 12h8']
+    }[c];
+    return { label: P[0], solid: P[1], soft: dark ? 'rgba(255,255,255,0.08)' : P[2], text: dark ? P[4] : P[3], fg: P[5], icon: P[6] };
+  }
+  renderVals() {
+    const dark = !!this.props.dark;
+    const t = dark ? {
+      bg: '#0B1628', ink: '#EAF1FA', ink2: '#B3C2D4', glass: 'rgba(14,25,44,0.74)', glassStrong: 'rgba(14,25,44,0.9)', glassBorder: 'rgba(255,255,255,0.09)',
+      shadow: '0 8px 28px rgba(0,0,0,0.45)', hair: 'rgba(255,255,255,0.09)', sheet: 'rgba(11,20,36,0.94)', card: '#14223A', grab: 'rgba(255,255,255,0.22)',
+      accent: '#7CC4F5', chipOn: '#EAF1FA', chipOnInk: '#0B1628', clusterBg: '#EAF1FA', clusterInk: '#0B1628'
+    } : {
+      bg: '#EEF3F8', ink: '#0B1628', ink2: '#46586E', glass: 'rgba(255,255,255,0.78)', glassStrong: 'rgba(255,255,255,0.92)', glassBorder: 'rgba(255,255,255,0.75)',
+      shadow: '0 8px 24px rgba(11,22,40,0.14)', hair: 'rgba(11,22,40,0.08)', sheet: 'rgba(247,250,253,0.94)', card: '#FFFFFF', grab: 'rgba(11,22,40,0.18)',
+      accent: '#1668B0', chipOn: '#0B1628', chipOnInk: '#FFFFFF', clusterBg: '#0B1628', clusterInk: '#FFFFFF'
+    };
+    const MAP = { winter: '/_blob/cf0d7f3b8bd4cfb3ad29a64f7e4f8352', dark: '/_blob/3ab6951027e750e5ca2d26d50bb6296b', sat: '/_blob/5ec8524985e84f847576b103416949fe' };
+    const style = this.state.style || (dark ? 'dark' : 'winter');
+    const on = this.state.on;
+    const good = on.good;
+    const L = {
+      c1: 'M97 433L85 407L83 404L73 400L68 391M40 391L45 412L47 415L48 443L51 459L51 465L53 468',
+      c2: 'M104 422L107 420L101 417L103 414L97 411L98 406L96 405L94 405L100 401L95 398L89 398M217 475L217 474L219 473L226 475L225 474L229 476L224 465L224 462M85 435L85 433L87 435L84 429L88 430L93 434L93 431',
+      c3: 'M322 208L320 207L320 205L331 205L342 210L348 221L354 238M220 551L221 553L221 558L225 558L229 556L235 552L252 548L256 543M346 230L348 232L349 228L354 238',
+      c4: 'M238 250L235 248L237 251L234 250L234 252L236 253L239 253L234 256L239 258L244 256L254 256L256 259L255 260L257 264L262 270',
+      c5: 'M330 364L327 366L323 364L330 361L328 360L320 361L328 356L324 356L324 354L329 353L336 345',
+      c0: 'M71 278L67 281L64 282L60 286L42 295L51 304L40 300M366 383L371 374L373 367L369 365L378 360L381 356M118 411L114 408L118 405L113 396L117 387L120 384L114 385M315 417L308 417L296 426L288 436L261 452M206 517L201 515L195 516L195 510L192 514L190 509L194 501L185 505L190 496L189 492M135 410L142 404L141 410L152 401L157 400M134 409L145 400L153 397L148 395L154 394L150 391L164 391L172 395L173 390M234 416L238 408L239 415L244 416L249 425L256 406L260 417L261 414M174 411L178 409L175 407L178 403L182 402L180 401M133 504L140 498L143 498L147 499L144 505L146 507M275 372L282 371L282 374L289 374L296 374L303 374L298 379L297 382L291 386L297 387L292 391M188 524L180 519L176 516L170 516L164 519L153 532L154 529M254 432L251 430L248 434L247 434M124 346L109 354L108 356L109 357M212 543L209 539L205 526'
+    };
+    const ln = good ? { c0: '', c4: '', c5: '', c1: L.c1, c2: L.c2, c3: L.c3 } : L;
+    ln.all = [ln.c0, ln.c1, ln.c2, ln.c3, ln.c4, ln.c5].join('');
+    const raw = [
+      ['Rumer Alm', 242, 256, 4, 'r'], ['Rinner Alm', 330, 361, 5, 'l'], ['Halltal', 334, 206, 3, 'l'], ['Runstboden', 349, 233, 3, ''],
+      ['Maria Waldrast', 230, 556, 3, 'r'], ['Gleinserhöfe', 217, 475, 2, 'r'],
+      ['Brunntal', 62, 284, 0, ''], ['Glungezer', 371, 368, 0, ''], ['Meißner Haus', 289, 435, 0, ''], ['Scheipenhof', 177, 409, 0, ''],
+      ['Schlick', 138, 501, 0, ''], ['Sistranser Alm', 297, 380, 0, ''], ['Sonnenstein', 174, 515, 0, ''], ['Völs – Vellenberg', 124, 346, 0, '']
+    ];
+    const pins = raw.filter(r => !good || (r[3] >= 1 && r[3] <= 3)).map(([name, x, y, c, lab]) => {
+      const k = this.cond(c, dark); const s = c ? 26 : 14;
+      return { name, aria: name + ' – ' + k.label, l: x - s / 2, tp: y - s / 2, s, bw: c ? 2.5 : 2, is: c ? 14 : 0, solid: k.solid, fg: k.fg, icon: c ? k.icon : '',
+        label: !!lab, lx: lab === 'l' ? x - 31 - Math.round(name.length * 6.8) : x + 17, ly: y - 11 };
+    });
+    const ring = c => this.cond(c, dark).solid;
+    const clusters = [[77, 414, 5, 1, 'Kemater Alm, Axamer Lizum, Birgitzer Alm und 2 weitere – bester Zustand Sehr gut'], [144, 405, 2, 0, 'Mutterer Alm, 2 Bahnen'], [251, 417, 2, 0, 'Patscher Alm und Tarzens'], [203, 527, 2, 0, 'Mieders und Waldrastsattel']]
+      .filter(k => !good || k[3] >= 1)
+      .map(([x, y, n, c, aria]) => ({ l: x - 18, tp: y - 18, s: 36, n, ring: c ? ring(c) : (dark ? '#3A4C68' : '#FFFFFF'), aria }));
+    const mk = (key, label, icon) => ({
+      label, icon, on: !!on[key],
+      bg: on[key] ? t.chipOn : t.glass, ink: on[key] ? t.chipOnInk : t.ink, border: on[key] ? t.chipOn : t.glassBorder,
+      toggle: () => this.setState({ on: Object.assign({}, on, { [key]: !on[key] }) })
+    });
+    const chips = [
+      mk('good', 'Befahrbar', 'M5 12.5l4.2 4.2L19 7'),
+      mk('light', 'Beleuchtet', 'M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z'),
+      mk('lift', 'Mit Lift', 'M3 5.5l18-2.5 M12 4.3V8 M7 8h10v8.5a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 7 16.5z M7 12.5h10'),
+      mk('pt', 'Öffis', 'M6.5 4h11A2.5 2.5 0 0 1 20 6.5V17H4V6.5A2.5 2.5 0 0 1 6.5 4z M4 11.5h16 M7.5 20v-3 M16.5 20v-3'),
+      mk('family', 'Familie', 'M8 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z M16.5 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M3.5 20v-4.5a4.5 4.5 0 0 1 9 0V20 M13.5 20v-3.5a3 3 0 0 1 6 0V20')
+    ];
+    const styles = [['winter', 'Winter'], ['sat', 'Satellit'], ['dark', 'Dunkel']].map(([k, label]) => ({
+      label, src: MAP[k], on: style === k, ring: style === k ? t.accent : 'transparent', pick: () => this.setState({ style: k, menu: false })
+    }));
+    const sfx = dark ? 'Night' : '';
+    const card = (name, c, when, meta, href) => { const k = this.cond(c, dark); return { name, cond: k.label, soft: k.soft, text: k.text, icon: k.icon, when, meta, href, aria: name + ', ' + k.label + ', ' + meta }; };
+    const cards = [
+      card('Birgitzer Alm (vom Adelshof)', 2, 'gestern', '9,4 km · 3,2 km lang · 1:30 h', '#'),
+      card('Axamer Lizum', 1, 'gestern', '10,1 km · 3,9 km lang · 1:30 h', '#'),
+      card('Halltal', 3, 'gestern', '10,5 km · 4,5 km lang · 1:25 h', '#'),
+      card('Kemater Alm', 1, 'gestern', '12,5 km · 5,7 km lang · 2:00 h', 'Detail' + sfx + '.dc.html')
+    ];
+    return {
+      t, ln, pins, clusters, chips, styles, cards, mapSrc: MAP[style], menuOpen: this.state.menu,
+      toggleMenu: () => this.setState({ menu: !this.state.menu }), nearbyHref: 'Nearby' + sfx + '.dc.html'
+    };
+  }
+}
+</script>
+</body>
+</html>

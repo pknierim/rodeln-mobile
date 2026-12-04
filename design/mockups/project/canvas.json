@@ -1,0 +1,23 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-04T09:10:00Z" },
+  "title": "Rodel App Mockups",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 390, "h": 844, "title": "1 · Karte (Start, Sheet eingeklappt)", "is_interactive": true, "radius": 44 },
+    "Nearby.dc.html": { "x": 470, "y": 0, "w": 390, "h": 844, "title": "2 · In der Nähe · Suche & Filter", "is_interactive": true, "radius": 44 },
+    "Detail.dc.html": { "x": 940, "y": 0, "w": 390, "h": 2520, "title": "3 · Bahn-Detail (ganze Scrolllänge)", "is_interactive": true, "radius": 44 },
+    "MainNight.dc.html": { "x": 1650, "y": 0, "w": 390, "h": 844, "title": "1 · Karte · Nacht", "is_interactive": true, "radius": 44 },
+    "NearbyNight.dc.html": { "x": 2120, "y": 0, "w": 390, "h": 844, "title": "2 · In der Nähe · Nacht", "is_interactive": true, "radius": 44 },
+    "DetailNight.dc.html": { "x": 2590, "y": 0, "w": 390, "h": 2520, "title": "3 · Bahn-Detail · Nacht", "is_interactive": true, "radius": 44 }
+  },
+  "order": ["Main.dc.html", "Nearby.dc.html", "Detail.dc.html", "MainNight.dc.html", "NearbyNight.dc.html", "DetailNight.dc.html"],
+  "notes": {
+    "day": { "x": 0, "y": -300, "text": "Day · light mode", "kind": "title1", "maxW": 1330 },
+    "night": { "x": 1650, "y": -300, "text": "Night · automatic dark mode", "kind": "title1", "maxW": 1330 },
+    "data": { "x": 0, "y": 944, "w": 390, "size": "s", "fill": "blue", "text": "Real data: tracks, positions and condition reports from winterrodeln.org (reports 27 Nov – 3 Dec 2026), distances from Innsbruck centre. The maps are rendered stand-ins (open terrain tiles + OpenStreetMap); the app itself uses MapLibre with MapTiler Winter, 3D terrain and live pitch." },
+    "play": { "x": 470, "y": 944, "w": 390, "size": "s", "fill": "teal", "text": "Press Play: map style switcher (Winter / Satellit / Dunkel), the 'Befahrbar' filter, the filter chips and search in the list, and the favourite heart all work. Map → 'Alle' → list → Kemater Alm → detail → back are linked." }
+  },
+  "designSystems": []
+}

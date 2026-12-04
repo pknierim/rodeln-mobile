@@ -1,0 +1,72 @@
+name: Data + deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * *' # nightly: full rebuild of tracks, maps, huts, images (~70 requests)
+    - cron: '*/30 5-21 * 11,12,1,2,3,4 *' # in season: conditions + reports only (2 requests)
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  DATA_CONTACT_URL: https://github.com/${{ github.repository }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Restore last data build
+        uses: actions/cache/restore@v4
+        with:
+          path: public/data
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+
+      - name: Build data
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" != "17 2 * * *" ] && [ -f public/data/tracks.json ]; then
+            npm run data:conditions
+          else
+            npm run data
+          fi
+
+      - name: Save data build
+        uses: actions/cache/save@v4
+        with:
+          path: public/data
+          key: data-${{ github.run_id }}
+
+      - run: npm run check
+      - run: npm run build
+        env:
+          VITE_MAPTILER_KEY: ${{ secrets.MAPTILER_KEY }}
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

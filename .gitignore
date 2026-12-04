@@ -1,0 +1,11 @@
+node_modules
+dist
+dev-dist
+.env
+.env.*
+!.env.example
+public/data/*
+!public/data/.gitkeep
+.DS_Store
+spike/raw/
+.claude/settings.local.json

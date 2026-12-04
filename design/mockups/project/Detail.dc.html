@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Bahn-Detail · Kemater Alm</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 2520px; overflow: hidden; font-family: Inter, -apple-system, system-ui, sans-serif; color: {{t.ink}}; background: {{t.sheet}}; -webkit-font-smoothing: antialiased">
+
+<div style="position: absolute; left: 0; top: 0; width: 390px; height: 440px; overflow: hidden; background: {{t.sky}}">
+<sc-if value="{{dark}}" hint-placeholder-val="{{ false }}">
+<svg width="390" height="120" viewBox="0 0 390 120" aria-hidden="true" style="position: absolute; left: 0; top: 0"><g fill="#FFFFFF"><circle cx="40" cy="22" r="1"></circle><circle cx="96" cy="48" r="0.8"></circle><circle cx="150" cy="16" r="1.2"></circle><circle cx="232" cy="38" r="0.8"></circle><circle cx="300" cy="14" r="1"></circle><circle cx="352" cy="44" r="0.9"></circle><circle cx="190" cy="60" r="0.7"></circle><circle cx="72" cy="70" r="0.7"></circle></g></svg>
+</sc-if>
+<div style="position: absolute; left: -165px; top: -470px; width: 720px; height: 900px; transform: perspective(800px) rotateX(45deg); transform-origin: 50% 100%">
+<img src="{{mapSrc}}" alt="3D-Karte der Rodelbahn Kemater Alm, Blick talaufwärts nach Süden" style="position: absolute; left: 0; top: 0; width: 720px; height: 900px">
+<svg width="720" height="900" viewBox="0 0 720 900" aria-hidden="true" style="position: absolute; left: 0; top: 0">
+<path d="M421 762L412 708L402 692L401 672L380 618L381 594L362 569L364 517L358 511L355 421L352 405L351 340L339 315L336 265L337 232L325 209L329 160L310 134L302 130" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M421 762L412 708L402 692L401 672L380 618L381 594L362 569L364 517L358 511L355 421L352 405L351 340L339 315L336 265L337 232L325 209L329 160L310 134L302 130" fill="none" stroke="#0E9F6E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M421 762L418 790L418 820" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"></path>
+</svg>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 390px; height: 170px; background: {{t.haze}}"></div>
+</div>
+
+<div style="position: absolute; left: 80px; top: 53px; width: 160px; display: flex; flex-direction: column; align-items: center">
+<span style="display: flex; align-items: center; gap: 6px; padding: 6px 10px 6px 7px; border-radius: 12px; background: {{t.glassStrong}}; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 4px 14px rgba(11,22,40,0.2); font-size: 12px; font-weight: 700; white-space: nowrap">
+<span style="width: 22px; height: 22px; border-radius: 7px; background: #0E9F6E; display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7 M5.5 9.5V20h13V9.5"></path></svg></span>
+Start <span style="font-weight: 500; color: {{t.ink2}}">1.673 m</span></span>
+<span aria-hidden="true" style="width: 2px; height: 14px; background: {{t.ink}}; opacity: 0.5"></span>
+<span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #0E9F6E; border: 2.5px solid #FFFFFF; box-shadow: 0 1px 4px rgba(0,0,0,0.3)"></span>
+</div>
+
+<div style="position: absolute; left: 238px; top: 334px; display: flex; flex-direction: column; align-items: flex-start">
+<span style="display: flex; align-items: center; gap: 6px; padding: 5px 10px 5px 6px; border-radius: 12px; background: {{t.glassStrong}}; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 4px 14px rgba(11,22,40,0.2); font-size: 12px; font-weight: 700; white-space: nowrap">
+<span style="width: 22px; height: 22px; border-radius: 7px; background: {{t.ink}}; color: {{t.sheet}}; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">P</span>
+Ziel <span style="font-weight: 500; color: {{t.ink2}}">1.000 m</span></span>
+</div>
+<span aria-hidden="true" style="position: absolute; left: 244px; top: 372px; width: 10px; height: 10px; border-radius: 50%; background: {{t.ink}}; border: 2.5px solid #FFFFFF; box-shadow: 0 1px 4px rgba(0,0,0,0.3)"></span>
+
+<a href="{{backHref}}" aria-label="Zurück zur Liste" style="position: absolute; left: 16px; top: 54px; width: 44px; height: 44px; border-radius: 22px; background: {{t.glass}}; backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); box-shadow: {{t.shadow}}; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.ink}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<div style="position: absolute; right: 16px; top: 54px; display: flex; gap: 10px">
+<button aria-label="Teilen" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: {{t.glass}}; backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); box-shadow: {{t.shadow}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{t.ink}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12 M7.5 7.5L12 3l4.5 4.5 M5 12.5V20h14v-7.5"></path></svg></button>
+<button aria-label="Als Favorit merken" aria-pressed="{{fav}}" onClick="{{toggleFav}}" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: {{t.glass}}; backdrop-filter: blur(20px) saturate(1.6); -webkit-backdrop-filter: blur(20px) saturate(1.6); box-shadow: {{t.shadow}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="{{heartFill}}" stroke="{{heartStroke}}" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"></path></svg></button>
+</div>
+<button aria-label="Kompass: Karte blickt nach Süden, tippen für Norden oben" style="position: absolute; right: 16px; top: 108px; width: 40px; height: 40px; border-radius: 20px; border: 0; background: {{t.glass}}; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: {{t.shadow}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21l3.2-9H8.8z" fill="#D93448"></path><path d="M12 3l3.2 9H8.8z" fill="{{t.ink3}}"></path><text x="12" y="23.5" text-anchor="middle" font-size="5" font-weight="800" fill="#D93448">N</text></svg></button>
+
+<section style="position: absolute; left: 0; right: 0; top: 410px; bottom: 0; background: {{t.sheet}}; border-radius: 28px 28px 0 0; box-shadow: 0 -10px 30px rgba(11,22,40,0.16); padding: 8px 20px 34px; display: flex; flex-direction: column">
+<div aria-hidden="true" style="width: 38px; height: 5px; border-radius: 3px; background: {{t.grab}}; margin: 0 auto 14px"></div>
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: {{t.ink2}}">Nordtirol · Grinzens · 12,5 km entfernt</p>
+<h1 style="margin: 4px 0 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.12">Kemater Alm</h1>
+
+<a href="#berichte" style="margin-top: 14px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 20px; background: {{t.goodSoft}}; text-decoration: none; color: {{t.ink}}">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 14px; background: #0E9F6E; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: {{t.goodText}}">Sehr gut</span>
+<span style="font-size: 13px; font-weight: 500; color: {{t.ink2}}">Bericht von gestern · 3 Berichte in 7 Tagen</span>
+</span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{t.ink2}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+</a>
+
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="3">
+<div style="padding: 14px 12px; border-radius: 18px; background: {{t.card}}; border: 1px solid {{t.hair}}; display: flex; flex-direction: column; gap: 6px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{t.accent}}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{s.icon}}"></path></svg>
+<span style="font-size: 22px; font-weight: 800; letter-spacing: -0.025em">{{s.value}}</span>
+<span style="font-size: 12px; font-weight: 600; color: {{t.ink3}}">{{s.label}}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<a href="#" style="height: 52px; border-radius: 16px; background: {{t.accent}}; color: {{t.onAccent}}; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 700">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="{{t.onAccent}}" aria-hidden="true"><path d="M3.5 11.2L20 4l-7.2 16.5-2-7.3z"></path></svg>Navigieren</a>
+<a href="#oeffis" style="height: 52px; border-radius: 16px; background: {{t.chip}}; color: {{t.ink}}; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 700">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="{{t.ink}}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11A2.5 2.5 0 0 1 20 6.5V17H4V6.5A2.5 2.5 0 0 1 6.5 4z M4 11.5h16 M7.5 20v-3 M16.5 20v-3"></path></svg>Mit Öffis</a>
+</div>
+
+<h2 style="margin: 28px 0 12px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em">Ausstattung</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{amen}}" as="a" hint-placeholder-count="8">
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: {{t.card}}; border: 1px solid {{t.hair}}">
+<span style="flex: none; width: 34px; height: 34px; border-radius: 11px; background: {{a.bg}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{a.fg}}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.icon}}"></path></svg></span>
+<span style="min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 12px; font-weight: 600; color: {{t.ink3}}">{{a.label}}</span>
+<span style="font-size: 14px; font-weight: 700; color: {{a.vc}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{a.value}}</span>
+</span>
+</div>
+</sc-for>
+</div>
+
+<h2 id="oeffis" style="margin: 28px 0 12px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em">Anreise mit Öffis</h2>
+<div style="padding: 16px; border-radius: 20px; background: {{t.card}}; border: 1px solid {{t.hair}}; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="flex: none; height: 28px; padding: 0 10px; border-radius: 8px; background: #E2001A; color: #FFFFFF; font-size: 14px; font-weight: 800; display: flex; align-items: center">404</span>
+<span style="font-size: 15px; font-weight: 700">Innsbruck Hbf → Grinzens</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: {{t.ink2}}">Haltestelle <strong style="color: {{t.ink}}">Grinzens Abzw Kemater Alm</strong> · 240 m, 9 min zu Fuß zum Start. Mo–Fr etwa alle 15 min, Sa/So alle 30 min.</p>
+<a href="#" style="align-self: flex-start; font-size: 14px; font-weight: 700; color: {{t.accent}}; text-decoration: none; padding: 4px 0">Fahrplan ansehen</a>
+</div>
+
+<div style="margin: 28px 0 12px; display: flex; align-items: baseline; justify-content: space-between">
+<h2 id="berichte" style="margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em">Neueste Berichte</h2>
+<span style="font-size: 13px; font-weight: 600; color: {{t.ink3}}">6 in dieser Saison</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{reports}}" as="r" hint-placeholder-count="3">
+<article style="padding: 14px 16px; border-radius: 20px; background: {{t.card}}; border: 1px solid {{t.hair}}">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px">
+<span style="display: flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px 0 6px; border-radius: 12px; background: {{t.goodSoft}}; color: {{t.goodText}}; font-weight: 700"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{t.goodText}}" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"></path></svg>Sehr gut</span>
+<span style="font-weight: 600; color: {{t.ink2}}">{{r.date}}</span>
+<span style="margin-left: auto; font-weight: 500; color: {{t.ink3}}">{{r.author}}</span>
+</div>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.5">{{r.text}}</p>
+</article>
+</sc-for>
+</div>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<a href="#" style="height: 48px; border-radius: 15px; background: {{t.chip}}; color: {{t.ink}}; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">Alle Berichte</a>
+<a href="#" style="height: 48px; border-radius: 15px; background: {{t.chip}}; color: {{t.ink}}; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; font-weight: 700">Bericht eintragen
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="{{t.ink}}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6 M20 4l-9 9 M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+
+<h2 style="margin: 28px 0 12px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em">Hütte</h2>
+<div style="padding: 16px; border-radius: 20px; background: {{t.card}}; border: 1px solid {{t.hair}}; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px; align-items: center">
+<span style="flex: none; width: 48px; height: 48px; border-radius: 15px; background: {{t.accentSoft}}; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{t.accent}}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7 M5.5 9.5V20h13V9.5 M10 20v-5h4v5"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 17px; font-weight: 700">Kemater Alm</span>
+<span style="font-size: 13px; font-weight: 500; color: {{t.ink2}}">Gasthaus · 1.673 m · am Start der Bahn</span>
+</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="padding: 5px 10px; border-radius: 10px; background: {{t.chip}}; font-size: 13px; font-weight: 600; color: {{t.ink2}}">Übernachtung</span>
+<span style="padding: 5px 10px; border-radius: 10px; background: {{t.chip}}; font-size: 13px; font-weight: 600; color: {{t.ink2}}">Rodelverleih</span>
+<span style="padding: 5px 10px; border-radius: 10px; background: {{t.chip}}; font-size: 13px; font-weight: 600; color: {{t.ink2}}">Rauchfrei</span>
+<span style="padding: 5px 10px; border-radius: 10px; background: {{t.chip}}; font-size: 13px; font-weight: 600; color: {{t.ink2}}">Handyempfang</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<a href="#" style="height: 44px; border-radius: 14px; background: {{t.chip}}; color: {{t.ink}}; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 15px; font-weight: 700">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{t.ink}}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg>Anrufen</a>
+<a href="#" style="height: 44px; border-radius: 14px; background: {{t.chip}}; color: {{t.ink}}; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 15px; font-weight: 700">
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{t.ink}}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18 M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg>Website</a>
+</div>
+</div>
+
+<h2 style="margin: 28px 0 10px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em">Über die Bahn</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: {{t.ink}}">Der am Vormittag sonnige Weg führt entlang des Sendersbaches oberhalb von Grinzens geradlinig und – besonders unten – nicht allzu steil in das Senderstal hinein. Oben hat man einen tollen Blick auf viele Gipfel.</p>
+<a href="#" style="align-self: flex-start; margin-top: 6px; padding: 6px 0; font-size: 15px; font-weight: 700; color: {{t.accent}}; text-decoration: none">Mehr lesen</a>
+
+<a href="#" style="margin-top: 22px; height: 50px; border-radius: 16px; border: 1.5px solid {{t.hair2}}; color: {{t.ink}}; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 700">Auf winterrodeln.org öffnen
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{t.ink}}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6 M20 4l-9 9 M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+<p style="margin: 14px 0 0; font-size: 12px; line-height: 1.55; color: {{t.ink3}}">Beschreibung und Berichte: winterrodeln.org, lizenziert unter der GNU-Lizenz für freie Dokumentation. Karte © MapTiler © OpenStreetMap-Mitwirkende.</p>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":390,"height":2520}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { fav: false };
+  }
+  renderVals() {
+    const dark = !!this.props.dark;
+    const t = dark ? {
+      sky: 'linear-gradient(180deg, #03070F 0%, #0A1528 60%, #0D1A2E 100%)', haze: 'linear-gradient(180deg, #04091380 0%, rgba(8,16,30,0.55) 45%, rgba(8,16,30,0) 100%)',
+      ink: '#EAF1FA', ink2: '#B3C2D4', ink3: '#8FA1B7', sheet: '#0D192C', card: '#14223A', chip: 'rgba(255,255,255,0.08)', hair: 'rgba(255,255,255,0.07)', hair2: 'rgba(255,255,255,0.18)',
+      grab: 'rgba(255,255,255,0.22)', glass: 'rgba(14,25,44,0.72)', glassStrong: 'rgba(14,25,44,0.88)', shadow: '0 6px 20px rgba(0,0,0,0.45)',
+      accent: '#7CC4F5', onAccent: '#06111F', accentSoft: 'rgba(124,196,245,0.14)', goodSoft: 'rgba(14,159,110,0.18)', goodText: '#57DCA8', offBg: 'rgba(255,255,255,0.05)', offFg: '#6E8098'
+    } : {
+      sky: 'linear-gradient(180deg, #B9D5EE 0%, #D9E8F6 55%, #EAF2FA 100%)', haze: 'linear-gradient(180deg, rgba(221,234,247,0.95) 0%, rgba(221,234,247,0.55) 45%, rgba(221,234,247,0) 100%)',
+      ink: '#0B1628', ink2: '#46586E', ink3: '#5F7086', sheet: '#F4F7FB', card: '#FFFFFF', chip: '#E7EDF4', hair: 'rgba(11,22,40,0.06)', hair2: 'rgba(11,22,40,0.16)',
+      grab: 'rgba(11,22,40,0.18)', glass: 'rgba(255,255,255,0.8)', glassStrong: 'rgba(255,255,255,0.92)', shadow: '0 6px 18px rgba(11,22,40,0.16)',
+      accent: '#1668B0', onAccent: '#FFFFFF', accentSoft: '#E2EFFA', goodSoft: '#DCF4E9', goodText: '#05603E', offBg: '#EEF2F6', offFg: '#8494A8'
+    };
+    const yes = (label, value, icon) => ({ label, value, icon, bg: t.accentSoft, fg: t.accent, vc: t.ink });
+    const no = (label, value, icon) => ({ label, value, icon, bg: t.offBg, fg: t.offFg, vc: t.ink3 });
+    const amen = [
+      no('Aufstiegshilfe', 'Keine', 'M3 5.5l18-2.5 M12 4.3V8 M7 8h10v8.5a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 7 16.5z M7 12.5h10'),
+      no('Beleuchtung', 'Keine', 'M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z'),
+      yes('Öffis', 'Gut · Bus 404', 'M6.5 4h11A2.5 2.5 0 0 1 20 6.5V17H4V6.5A2.5 2.5 0 0 1 6.5 4z M4 11.5h16 M7.5 20v-3 M16.5 20v-3'),
+      yes('Hütte', 'Kemater Alm', 'M3 11l9-7 9 7 M5.5 9.5V20h13V9.5 M10 20v-5h4v5'),
+      yes('Rodelverleih', 'An der Hütte', 'M3 15h14.5a3 3 0 0 0 3-3 M6 15l-1.5 4h14 M7 11h9l-1 4 M9 11V8.5'),
+      yes('Schwierigkeit', 'Mittel', 'M3 19l6-10 4 6 3-4 5 8z'),
+      yes('Lawinengefahr', 'Selten', 'M12 4.5l8.5 15h-17z M12 10.5v3.5 M12 17h.01'),
+      no('Gehweg getrennt', 'Nein, auf der Bahn', 'M13 4a1.5 1.5 0 1 0 0 .1 M9 21l2.5-7 2.5 2.5V21 M8 12l3-4 3 3 3 1')
+    ];
+    const stats = [
+      { value: '5,7 km', label: 'Länge', icon: 'M4 18c4.5 0 4-12 8-12s3.5 12 8 12 M4 18h.01 M20 18h.01' },
+      { value: '673 m', label: 'Höhenmeter', icon: 'M3 19l6-10 4 6 3-4 5 8z' },
+      { value: '2:00 h', label: 'Aufstieg', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7.5V12l3 2' }
+    ];
+    const reports = [
+      { date: 'Do, 3. Dez', author: 'Renate', text: '1a Bahn, kein Eis, keine Steine, keine Mugel … einfach bärig! Die Alm hat Samstag und Sonntag geöffnet.' },
+      { date: 'Di, 1. Dez', author: 'Xander', text: 'Super Wetter und die Bahn war in einem hervorragenden Zustand.' },
+      { date: 'So, 29. Nov', author: 'paschberg', text: 'Griffig, schnell, gelegentlich in Wegmitte Steinchen, die aber nichts ausmachen.' }
+    ];
+    const fav = this.state.fav;
+    return {
+      t, dark, amen, stats, reports, fav,
+      heartFill: fav ? '#E5484D' : 'none', heartStroke: fav ? '#E5484D' : t.ink,
+      toggleFav: () => this.setState({ fav: !this.state.fav }),
+      mapSrc: dark ? '/_blob/a83b3dca8820f33f4d25a73d14d2b748' : '/_blob/8548128a767f686cc7dae80854917987',
+      backHref: dark ? 'NearbyNight.dc.html' : 'Nearby.dc.html'
+    };
+  }
+}
+</script>
+</body>
+</html>
