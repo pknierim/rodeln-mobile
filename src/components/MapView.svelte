@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte';
-  import { LngLatBounds, Map as MapLibre, setWorkerUrl, type GeoJSONSource, type Map as MLMap } from 'maplibre-gl';
+  import { AttributionControl, LngLatBounds, Map as MapLibre, setWorkerUrl, type GeoJSONSource, type IControl, type Map as MLMap } from 'maplibre-gl';
   // MapLibre v6 resolves its worker relative to its own module, which bundlers move; let Vite bundle it instead.
   import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
   import 'maplibre-gl/dist/maplibre-gl.css';
   import { app, geoJsonUrl, loadDetail, mapApi, openTrack } from '../lib/state.svelte';
-  import { addOverlay, EMPTY, registerImages, resolveStyle, sky } from '../lib/map';
+  import { addOverlay, DATA_CREDIT, disableMapTiler, EMPTY, PROVIDER, registerImages, resolveStyle, sky, terrainSource, usesMapTiler, type Provider } from '../lib/map';
   import { COND } from '../lib/conditions';
   import { bearing } from '../lib/format';
   import type { TrackDetail } from '../lib/types';
@@ -28,10 +28,41 @@
 
   const src = (id: string) => map?.getSource(id) as GeoJSONSource | undefined;
 
-  function pushData() {
+  /** Provider logo, required by MapTiler (free plan) and Maptoolkit (community licence). */
+  class LogoControl implements IControl {
+    el = document.createElement('div');
+    onAdd() {
+      this.el.className = 'maplibregl-ctrl wr-logo';
+      return this.el;
+    }
+    onRemove() {
+      this.el.remove();
+    }
+    set(p: Provider) {
+      const { logo, logoWidth, logoHeight, href, name } = PROVIDER[p];
+      this.el.replaceChildren();
+      this.el.hidden = !logo;
+      if (!logo) return;
+      const a = Object.assign(document.createElement('a'), { href, target: '_blank', rel: 'noopener' });
+      a.setAttribute('aria-label', `Karte von ${name}`);
+      const img = Object.assign(document.createElement('img'), { src: logo, alt: name, width: logoWidth, height: logoHeight });
+      img.style.height = `${logoHeight}px`;
+      img.style.width = `${logoWidth}px`;
+      a.append(img);
+      this.el.append(a);
+    }
+  }
+  const logo = new LogoControl();
+
+  let lastPush = '';
+  function pushData(force = false) {
     if (!map || !src('wr-tracks')) return;
-    const visible = new Set(app.filtered.map((r) => r.t.id));
     const sel = app.selected?.id ?? null;
+    // distances change on every pan but the map does not need them: only re-upload when what is drawn changes
+    const key = `${lines ? 'L' : '-'}|${app.cond?.generated}|${sel}|${app.filtered.map((r) => r.t.id).join(',')}`;
+    if (!force && key === lastPush) return;
+    lastPush = key;
+    const visible = new Set(app.filtered.map((r) => r.t.id));
     src('wr-tracks')!.setData({
       type: 'FeatureCollection',
       features: app.rows
@@ -83,7 +114,7 @@
 
   function applyTerrain() {
     if (!map) return;
-    const source = map.getSource('rgb-tiles') ? 'rgb-tiles' : 'wr-dem';
+    const source = terrainSource(map);
     try {
       map.setTerrain(app.terrain || app.selected ? { source, exaggeration: 1.35 } : null);
     } catch {
@@ -100,16 +131,20 @@
       /* older style spec */
     }
     applyTerrain();
-    pushData();
+    pushData(true);
     pushUser();
     pushDetail();
+    // ready as soon as our layers exist: no need to wait for every initial tile ('load') before flying to a track
+    ready = true;
   }
 
   async function applyStyle(id: typeof styleId) {
     if (!map || appliedStyle === id) return;
     appliedStyle = id;
-    const style = await resolveStyle(id).catch(() => resolveStyle('winter'));
-    if (appliedStyle === id) map.setStyle(style, { diff: false });
+    const r = await resolveStyle(id).catch(() => resolveStyle('winter'));
+    if (appliedStyle !== id) return;
+    logo.set(r.provider);
+    map.setStyle(r.style, { diff: false });
   }
 
   async function focus() {
@@ -149,8 +184,21 @@
     });
     if (!cam) return;
     const opts = { ...cam, pitch: 50, duration: reduce ? 0 : 1800, essential: true };
-    if (reduce) map.jumpTo(opts);
-    else map.flyTo(opts);
+    // afterwards make the visible area above the sheet the rotation pivot, so the compass reset keeps the track in view.
+    // Only react to the moveend of this flight (tagged via event data): other camera events must not cut it short.
+    const m = map;
+    const tag = { wrFocus: t.id };
+    const settle = (e: object) => {
+      if ((e as { wrFocus?: number }).wrFocus !== t.id) return;
+      m.off('moveend', settle);
+      if (app.selected?.id !== t.id) return;
+      const P = { top: 120, bottom: Math.round(window.innerHeight * 0.5) + 20, left: 0, right: 0 };
+      const { clientWidth: w, clientHeight: h } = m.getContainer();
+      m.jumpTo({ center: m.unproject([w / 2, (P.top + h - P.bottom) / 2]), padding: P });
+    };
+    m.on('moveend', settle);
+    if (reduce) map.jumpTo(opts, tag);
+    else map.flyTo(opts, tag);
   }
 
   onMount(() => {
@@ -163,21 +211,47 @@
       await new Promise<void>((r) => ('requestIdleCallback' in window ? requestIdleCallback(() => r(), { timeout: 1500 }) : setTimeout(r, 400)));
       if (cancelled) return;
       const first = styleId;
-      const style = await resolveStyle(first).catch(() => resolveStyle('winter'));
+      const resolved = await resolveStyle(first).catch(() => resolveStyle('winter'));
       if (cancelled) return;
       appliedStyle = first;
       const m = new MapLibre({
         container: el,
-        style,
+        style: resolved.style,
         center: [app.center.lon, app.center.lat],
         zoom: 8.4,
         maxPitch: 70,
-        attributionControl: { compact: true },
+        attributionControl: false,
+        renderWorldCopies: false,
         fadeDuration: 0, // label fades cost a repaint per frame while the first tiles arrive
         pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
       });
       map = m;
+      // `?debug` exposes the map for inspection in the browser console
+      if (location.search.includes('debug')) Object.assign(window, { __rodeln: { map: m, ready: () => ready, app } });
+      // credits must stay visible (Maptoolkit community licence, MapTiler terms): no collapsed "i" button
+      m.addControl(new AttributionControl({ compact: false, customAttribution: DATA_CREDIT }), 'bottom-right');
+      m.addControl(logo, 'bottom-left');
+      logo.set(resolved.provider);
       registerImages(m);
+      // a key that loads the style but is refused for tiles (origin restriction, quota) would leave a blank map;
+      // a single refused tile is not enough, but a refused tileset description or repeated refusals are
+      let refusals = 0;
+      m.on('error', (e) => {
+        const err = (e as { error?: { status?: number; url?: string } }).error;
+        const refused = usesMapTiler() && (err?.status === 401 || err?.status === 403) && !!err.url?.includes('api.maptiler.com');
+        if (refused && (/tiles\.json|style\.json/.test(err!.url!) || ++refusals >= 5)) {
+          console.warn(`MapTiler refused ${err!.url!.replace(/key=[^&]+/, 'key=…')} (${err!.status}); using the keyless map styles.`);
+          disableMapTiler();
+          const id = appliedStyle as typeof styleId;
+          appliedStyle = null;
+          void applyStyle(id);
+        }
+      });
+      let raf = 0;
+      m.on('rotate', () => {
+        if (!raf) raf = requestAnimationFrame(() => ((raf = 0), (app.bearing = m.getBearing())));
+      });
+      m.on('moveend', () => (app.bearing = m.getBearing()));
       m.on('style.load', onStyle);
       m.on('moveend', (e) => {
         // only user pans re-sort the list; programmatic camera moves (padding, track focus) must not
@@ -200,19 +274,20 @@
         m.on('mouseleave', l, () => (m.getCanvas().style.cursor = ''));
       }
       mapApi.flyTo = (p, zoom = 11) => m.flyTo({ center: [p.lon, p.lat], zoom, pitch: 0, bearing: 0, duration: reduce ? 0 : 1200, essential: true });
+      mapApi.resetNorth = () => m.easeTo({ bearing: 0, duration: reduce ? 0 : 500 });
 
       lines = await fetch(geoJsonUrl())
         .then((r) => r.json())
         .catch(() => null);
       if (cancelled) return;
-      m.once('idle', () => (ready = true));
-      if (m.isStyleLoaded()) pushData();
+      if (m.isStyleLoaded()) pushData(true);
     })();
 
     return () => {
       cancelled = true;
       mq.removeEventListener('change', onMq);
       mapApi.flyTo = undefined;
+      mapApi.resetNorth = undefined;
       map?.remove();
     };
   });

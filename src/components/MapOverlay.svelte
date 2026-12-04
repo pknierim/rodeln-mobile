@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { scale } from 'svelte/transition';
   import Icon from './Icon.svelte';
   import FilterChips from './FilterChips.svelte';
   import { app, closeTrack, locate, mapApi, type StyleId } from '../lib/state.svelte';
@@ -14,6 +15,10 @@
     { id: 'dark', label: 'Dunkel', swatch: 'linear-gradient(135deg,#2a3b57 0%,#13213a 55%,#0b1628 100%)' },
   ];
   const hidden = $derived(app.detent === 'full');
+  // bearing in (-180, 180]; the compass shows only while the map is rotated
+  const bearing = $derived(((((app.bearing + 180) % 360) + 360) % 360) - 180);
+  const rotated = $derived(Math.abs(bearing) > 0.5);
+  const heading = $derived(Math.round((360 - bearing) % 360));
 
   async function locateMe() {
     await locate();
@@ -73,6 +78,24 @@
         <Icon name="locate" size={21} fill="currentColor" stroke={0} class={app.locating ? 'animate-pulse' : ''} />
       </button>
     </div>
+    {#if rotated}
+      <button
+        transition:scale={{ duration: 180, start: 0.6 }}
+        class="glass press grid size-12 place-items-center rounded-full"
+        aria-label="Karte nach Norden ausrichten (derzeit {heading}° gedreht)"
+        title="Nach Norden ausrichten"
+        onclick={() => mapApi.resetNorth?.()}
+      >
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <circle cx="17" cy="17" r="15.5" fill="none" stroke="var(--hair-2)" stroke-width="1" />
+          <g style="transform: rotate({-bearing}deg); transform-origin: 17px 17px">
+            <path d="M17 4.5 L21 17 H13 Z" fill="#D93448" />
+            <path d="M17 29.5 L21 17 H13 Z" fill="var(--ink-3)" />
+            <circle cx="17" cy="17" r="1.8" fill="var(--sheet)" />
+          </g>
+        </svg>
+      </button>
+    {/if}
   </div>
 
   {#if menu}

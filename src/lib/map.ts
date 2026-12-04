@@ -4,7 +4,13 @@ import { ICON } from './icons';
 import type { Cond } from './types';
 import type { StyleId } from './state.svelte';
 
-const KEY = (import.meta.env.VITE_MAPTILER_KEY as string | undefined) || undefined;
+let KEY = (import.meta.env.VITE_MAPTILER_KEY as string | undefined) || undefined;
+
+/** Called when MapTiler refuses requests (e.g. key not allowed for this origin): use the keyless styles from now on. */
+export function disableMapTiler() {
+  KEY = undefined;
+  cache.clear();
+}
 const MTK: Record<'winter' | 'dark', string> = {
   winter: 'https://styles.maptoolkit.org/winter.json', // hillshaded; 3D terrain is added on demand
   dark: 'https://styles.maptoolkit.org/dark.json',
@@ -30,7 +36,7 @@ function satelliteStyle(): StyleSpecification {
         tileSize: 256,
         maxzoom: 15,
         attribution:
-          '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless</a> by EOX IT Services GmbH (modified Copernicus Sentinel data 2020)',
+          '<a href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2020)',
       },
     },
     layers: [{ id: 's2', type: 'raster', source: 's2' }],
@@ -49,30 +55,39 @@ function lighten(style: StyleSpecification): StyleSpecification {
   return { ...style, layers, sources };
 }
 
-const cache = new Map<StyleId, Promise<StyleSpecification>>();
+/** Whose map is on screen: decides the logo and attribution we must show. */
+export type Provider = 'maptiler' | 'maptoolkit' | 'eox';
+export interface ResolvedStyle {
+  style: StyleSpecification;
+  provider: Provider;
+}
+
+const cache = new Map<StyleId, Promise<ResolvedStyle>>();
 
 /** MapTiler when a key is configured, otherwise the keyless Maptoolkit styles / EOX imagery. Falls back on any error. */
-export function resolveStyle(id: StyleId): Promise<StyleSpecification> {
+export function resolveStyle(id: StyleId): Promise<ResolvedStyle> {
   if (!cache.has(id)) {
-    const p = (async () => {
+    const p = (async (): Promise<ResolvedStyle> => {
       if (KEY) {
         const ids = id === 'winter' ? ['winter-v2'] : id === 'dark' ? ['winter-v2-dark', 'streets-v2-dark'] : ['hybrid'];
         for (const m of ids) {
           try {
-            return await fetchStyle(`https://api.maptiler.com/maps/${m}/style.json?key=${KEY}`);
+            return { style: await fetchStyle(`https://api.maptiler.com/maps/${m}/style.json?key=${KEY}`), provider: 'maptiler' };
           } catch {
-            /* try the next one */
+            /* key missing for this origin, or style unavailable: try the next one */
           }
         }
       }
-      if (id === 'satellite') return satelliteStyle();
-      return fetchStyle(MTK[id]).then(lighten);
+      if (id === 'satellite') return { style: satelliteStyle(), provider: 'eox' };
+      return { style: lighten(await fetchStyle(MTK[id])), provider: 'maptoolkit' };
     })();
     p.catch(() => cache.delete(id));
     cache.set(id, p);
   }
   return cache.get(id)!;
 }
+
+export const usesMapTiler = () => !!KEY;
 
 export function demSource(): SourceSpecification {
   return KEY
@@ -83,9 +98,27 @@ export function demSource(): SourceSpecification {
         encoding: 'terrarium',
         tileSize: 512,
         maxzoom: 15,
-        attribution: '<a href="https://mapterhorn.com" target="_blank" rel="noopener">Mapterhorn</a>',
+        // Mapterhorn lists every underlying elevation source and licence on its attribution page
+        attribution: 'Gelände: <a href="https://mapterhorn.com/attribution/" target="_blank" rel="noopener">Mapterhorn und Quellen</a>',
       };
 }
+
+/** Prefer a DEM the style already loads (MapTiler `terrain-rgb`, Maptoolkit `rgb-tiles`) over a second one. */
+export function terrainSource(map: MLMap): string {
+  return ['terrain-rgb', 'rgb-tiles'].find((id) => map.getSource(id)) ?? 'wr-dem';
+}
+
+/**
+ * Provider logos the terms require next to the map (MapTiler free plan; Maptoolkit community licence, min. 24 px).
+ * The "© … © OpenStreetMap" credit lines come from the providers' TileJSON and are shown by MapLibre's attribution.
+ */
+export const PROVIDER: Record<Provider, { logo: string | null; logoWidth: number; logoHeight: number; href: string; name: string }> = {
+  maptiler: { logo: 'attribution/maptiler.svg', logoWidth: 67, logoHeight: 20, href: 'https://www.maptiler.com/', name: 'MapTiler' },
+  maptoolkit: { logo: 'attribution/maptoolkit.svg', logoWidth: 74, logoHeight: 24, href: 'https://www.maptoolkit.com/', name: 'Maptoolkit' },
+  eox: { logo: null, logoWidth: 0, logoHeight: 0, href: 'https://cloudless.eox.at', name: 'EOX' },
+};
+/** The sled runs and pins on top of the base map are winterrodeln.org data (GNU FDL). */
+export const DATA_CREDIT = 'Rodelbahnen: <a href="https://www.winterrodeln.org" target="_blank" rel="noopener">winterrodeln.org</a>';
 
 // ---------- images (drawn on demand, so they survive style switches) ----------
 const DPR = 2;
@@ -200,8 +233,8 @@ function drawPoi(kind: string) {
 }
 
 export function registerImages(map: MLMap) {
-  map.on('styleimagemissing', (e: { id: string }) => {
-    const id = e.id;
+  // MapLibre 6: only a resolver can supply an image for the current request (event listeners are too late)
+  map.setMissingStyleImageResolver((id: string) => {
     let cv: HTMLCanvasElement | null = null;
     let m: RegExpMatchArray | null;
     if ((m = id.match(/^pin-(\d)(-s)?(-sel)?$/))) cv = drawPin(Number(m[1]) as Cond, !!m[2], !!m[3]);
@@ -296,7 +329,7 @@ export function addOverlay(map: MLMap, dark: boolean) {
   map.addLayer({ id: 'wr-user', type: 'circle', source: 'wr-user', paint: { 'circle-radius': 7, 'circle-color': '#1E7FE0', 'circle-stroke-color': '#FFFFFF', 'circle-stroke-width': 3 } });
 
   map.addLayer({
-    id: 'wr-detail', type: 'symbol', source: 'wr-detail',
+    id: 'wr-detail', type: 'symbol', source: 'wr-detail', filter: ['!=', ['get', 'kind'], 'selected'],
     layout: {
       'icon-image': ['concat', 'poi-', ['get', 'kind']],
       'icon-allow-overlap': true,

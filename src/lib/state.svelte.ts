@@ -70,6 +70,7 @@ class AppState {
   sheetPx = $state(0);
   style = $state<StyleId | null>(null); // null = follow the system colour scheme
   terrain = $state(false); // 3D for the overview (toggle); a focused track is always shown in 3D
+  bearing = $state(0); // map rotation in degrees, drives the compass
   route = $state(parseHash());
   online = $state(typeof navigator === 'undefined' ? true : navigator.onLine);
 
@@ -126,7 +127,7 @@ class AppState {
 export const app = new AppState();
 
 /** Set by MapView once the map exists; lets other components move the camera. */
-export const mapApi: { flyTo?: (p: { lat: number; lon: number }, zoom?: number) => void } = {};
+export const mapApi: { flyTo?: (p: { lat: number; lon: number }, zoom?: number) => void; resetNorth?: () => void } = {};
 
 // ---------- routing ----------
 if (typeof window !== 'undefined') {

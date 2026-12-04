@@ -37,7 +37,7 @@
       class="press flex h-[38px] shrink-0 items-center gap-[7px] rounded-full border px-3.5 text-sm font-semibold {on
         ? 'border-chip-on bg-chip-on text-chip-on-ink'
         : glass
-          ? 'glass text-ink'
+          ? 'chip-float text-ink'
           : 'border-hair-2 bg-card text-ink'}"
     >
       <Icon name={f.icon} size={17} />

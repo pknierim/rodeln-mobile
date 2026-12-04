@@ -17,10 +17,12 @@
   });
   const order: Detent[] = ['peek', 'half', 'full'];
   const h = $derived(dragH ?? heights[app.detent]);
+  const settled = $derived(heights[app.detent]);
 
+  // only publish the settled height: a root CSS variable changed per drag frame restyles the whole page
   $effect(() => {
-    app.sheetPx = h;
-    document.documentElement.style.setProperty('--sheet-h', `${Math.min(h, heights.half)}px`);
+    app.sheetPx = settled;
+    document.documentElement.style.setProperty('--sheet-h', `${Math.min(settled, heights.half)}px`);
   });
 
   // keep content scrolled to the top when collapsing
@@ -127,7 +129,7 @@
     class="min-h-0 overflow-x-hidden overscroll-contain"
     class:overflow-y-auto={app.detent !== 'peek'}
     class:overflow-y-hidden={app.detent === 'peek'}
-    style="height:{Math.max(0, h - 32)}px"
+    style="height:{Math.max(0, Math.max(settled, dragH ?? 0) - 32)}px"
     role="presentation"
     onpointerdown={(e) => {
       if (scroller.scrollTop <= 0 && (e.target as HTMLElement).closest('[data-drag]')) down(e);
