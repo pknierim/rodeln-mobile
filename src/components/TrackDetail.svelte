@@ -1,7 +1,7 @@
 <script lang="ts">
   import Icon from './Icon.svelte';
   import { COND, longDay, relDay, RIDEABLE_DAYS } from '../lib/conditions';
-  import { directionsUrl, distance, duration, length, metres, wikiUrl } from '../lib/format';
+  import { directionsUrl, distance, duration, haversineKm, length, metres, wikiUrl } from '../lib/format';
   import { app, closeTrack, loadDetail } from '../lib/state.svelte';
   import type { IconName } from '../lib/icons';
   import type { Report, TrackDetail, TrackIndex } from '../lib/types';
@@ -48,6 +48,17 @@
   const weekCount = $derived(reports.filter((r) => r.date >= new Date(Date.now() - RIDEABLE_DAYS * 864e5).toISOString().slice(0, 10)).length);
 
   const target = $derived(detail?.parking[0] ?? detail?.finish ?? { lat: track.lat, lon: track.lon });
+
+  /** Length of the separate uphill path(s) drawn on the map, in metres (0 = none). */
+  const walkPathM = $derived.by(() => {
+    let m = 0;
+    for (const f of detail?.map?.features ?? []) {
+      if (f.geometry.type !== 'LineString' || (f.properties as { type?: string })?.type !== 'gehweg') continue;
+      const c = f.geometry.coordinates;
+      for (let i = 1; i < c.length; i++) m += haversineKm({ lat: c[i - 1][1], lon: c[i - 1][0] }, { lat: c[i][1], lon: c[i][0] }) * 1000;
+    }
+    return Math.round(m);
+  });
   const hasLift = $derived(track.lift.length > 0);
 
   interface Amenity {
@@ -69,7 +80,12 @@
       { label: 'Rodelverleih', value: rental, icon: 'sled', on: !!t.rent },
       { label: 'Schwierigkeit', value: t.diff ? t.diff[0].toUpperCase() + t.diff.slice(1) : 'Unbekannt', icon: 'mountain', on: !!t.diff },
       { label: 'Lawinengefahr', value: t.aval ? t.aval[0].toUpperCase() + t.aval.slice(1) : 'Unbekannt', icon: 'warning', on: !!t.aval },
-      { label: 'Eigener Gehweg', value: detail?.walkSeparate ?? '…', icon: 'walk', on: detail?.walkSeparate === 'Ja' },
+      {
+        label: 'Eigener Gehweg',
+        value: detail ? `${detail.walkSeparate ?? (walkPathM ? 'Ja' : 'Unbekannt')}${walkPathM ? ` · ${length(walkPathM)}` : ''}` : '…',
+        icon: 'walk',
+        on: detail?.walkSeparate === 'Ja' || detail?.walkSeparate === 'Teilweise' || walkPathM > 0,
+      },
     ];
   });
 
@@ -121,6 +137,20 @@
       </button>
     </div>
   </div>
+
+  {#if walkPathM > 0}
+    <!-- map legend: only tracks with a separate uphill path have a second line on the map -->
+    <div class="cond-{s.c} mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] font-semibold text-ink-2" aria-label="Kartenlegende">
+      <span class="flex items-center gap-1.5">
+        <svg width="26" height="8" viewBox="0 0 26 8" aria-hidden="true"><path d="M2 4h22" stroke="var(--solid)" stroke-width="4" stroke-linecap="round" /></svg>
+        Rodelbahn
+      </span>
+      <span class="flex items-center gap-1.5">
+        <svg width="26" height="8" viewBox="0 0 26 8" aria-hidden="true"><path d="M2 4h22" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="4 3" /></svg>
+        Aufstieg (Gehweg) · {length(walkPathM)}
+      </span>
+    </div>
+  {/if}
 
   {#if track.wip}
     <p class="mt-3 rounded-2xl bg-off px-4 py-2.5 text-[13px] font-medium text-ink-2">Dieser Eintrag ist auf winterrodeln.org noch unvollständig.</p>

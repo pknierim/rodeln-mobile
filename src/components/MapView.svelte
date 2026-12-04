@@ -172,14 +172,18 @@
     pushDetail();
     const b = new LngLatBounds([t.lon, t.lat], [t.lon, t.lat]);
     for (const f of d?.map?.features ?? []) {
-      if (f.geometry.type === 'LineString' && (f.properties as { type?: string })?.type === 'rodelbahn') for (const c of f.geometry.coordinates) b.extend(c as [number, number]);
+      // frame the run and its separate uphill path
+      const kind = (f.properties as { type?: string })?.type;
+      if (f.geometry.type === 'LineString' && (kind === 'rodelbahn' || kind === 'gehweg')) for (const c of f.geometry.coordinates) b.extend(c as [number, number]);
     }
     for (const p of [d?.start, d?.finish]) if (p) b.extend([p.lon, p.lat]);
     const brg = d?.start && d?.finish ? bearing(d.finish, d.start) : map.getBearing();
-    map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
+    // frame for the final tilt, inside the area above the sheet (absolutePadding returns that padding with the camera)
     const cam = map.cameraForBounds(b, {
       padding: { top: 120, bottom: Math.round(window.innerHeight * 0.5) + 20, left: 48, right: 48 },
+      absolutePadding: true,
       bearing: brg,
+      pitch: 50,
       maxZoom: 15,
     });
     if (!cam) return;
@@ -227,7 +231,7 @@
       });
       map = m;
       // `?debug` exposes the map for inspection in the browser console
-      if (location.search.includes('debug')) Object.assign(window, { __rodeln: { map: m, ready: () => ready, app } });
+      if (location.search.includes('debug')) Object.assign(window, { __rodeln: { map: m, ready: () => ready, app, lines: () => lines, push: () => pushData(true) } });
       // credits must stay visible (Maptoolkit community licence, MapTiler terms): no collapsed "i" button
       m.addControl(new AttributionControl({ compact: false, customAttribution: DATA_CREDIT }), 'bottom-right');
       m.addControl(logo, 'bottom-left');
@@ -280,7 +284,8 @@
         .then((r) => r.json())
         .catch(() => null);
       if (cancelled) return;
-      if (m.isStyleLoaded()) pushData(true);
+      // the lines usually arrive after the style: push them as soon as our sources exist (pushData checks that)
+      pushData(true);
     })();
 
     return () => {

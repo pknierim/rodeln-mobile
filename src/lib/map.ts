@@ -281,6 +281,26 @@ export function addOverlay(map: MLMap, dark: boolean) {
     id: 'wr-lift', type: 'line', source: 'wr-lines', minzoom: 11, filter: lineFilter('lift'),
     paint: { 'line-color': ink, 'line-opacity': 0.55, 'line-width': 1.5, 'line-dasharray': [2, 2] },
   });
+
+  // separate uphill walking paths ("gehweg"): neutral dashed line, so it never reads as a condition colour.
+  // All tracks from zoom 12; the open track's path at any zoom and a little bolder.
+  const walk: ExpressionSpecification = ['==', ['get', 't'], 'gehweg'];
+  const sel: ExpressionSpecification = ['==', ['get', 'sel'], true];
+  const walkLayers = (id: string, filter: ExpressionSpecification, minzoom: number, w: number) => {
+    map.addLayer({
+      id: `${id}-case`, type: 'line', source: 'wr-lines', minzoom, filter,
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': halo, 'line-opacity': 0.85, 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 3 * w, 15, 6 * w] },
+    });
+    map.addLayer({
+      id, type: 'line', source: 'wr-lines', minzoom, filter,
+      layout: { 'line-join': 'round' },
+      paint: { 'line-color': ink, 'line-opacity': 0.85, 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.4 * w, 15, 2.6 * w], 'line-dasharray': [1.6, 1.2] },
+    });
+  };
+  walkLayers('wr-walk', ['all', walk, ['!=', ['get', 'hidden'], true], ['!', sel]], 12, 1);
+  walkLayers('wr-walk-sel', ['all', walk, sel], 0, 1.25);
+
   map.addLayer({
     id: 'wr-lines-case', type: 'line', source: 'wr-lines', filter: lineFilter('rodelbahn'),
     layout: { 'line-cap': 'round', 'line-join': 'round' },

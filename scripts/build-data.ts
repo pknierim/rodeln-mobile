@@ -285,7 +285,8 @@ async function buildAll() {
     const map = lk ? cleanMap(JSON.parse(lk.content)) : null;
     for (const f of map?.features ?? []) {
       const t = (f.properties as any)?.type;
-      if (f.geometry.type === 'LineString' && (t === 'rodelbahn' || t === 'lift')) geo.push({ type: 'Feature', properties: { id: m.pageid, t }, geometry: f.geometry });
+      // runs, lifts and separate uphill walking paths ("gehweg") for the overview map
+      if (f.geometry.type === 'LineString' && (t === 'rodelbahn' || t === 'lift' || t === 'gehweg')) geo.push({ type: 'Feature', properties: { id: m.pageid, t }, geometry: f.geometry });
     }
 
     const huts: Hut[] = (rb.gastronomy ?? []).map((g: any) => {
